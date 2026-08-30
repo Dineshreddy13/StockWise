@@ -126,6 +126,9 @@ export const ForgotPassword = async (req, res, next) => {
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
       auth: {
         user: EMAIL_USER,
         pass: EMAIL_PASS,
@@ -133,7 +136,7 @@ export const ForgotPassword = async (req, res, next) => {
     });
 
     await transporter.sendMail({
-      from: process.env.EMAIL_USER,
+      from: EMAIL_USER,
       to: user.email,
       subject: "Reset Your Password - OTP Verification",
       html: `
