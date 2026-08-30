@@ -86,14 +86,7 @@ const SignIn = ({ onSwitch }) => {
         }}
       />
 
-      <div className="text-right text-sm">
-        <Link
-          to="/forgot-password"
-          className="text-gray-500 hover:underline font-medium"
-        >
-          Forgot password?
-        </Link>
-      </div>
+
 
       <Button
         type="submit"

@@ -5,7 +5,7 @@ import StockPage from "./pages/StocksPage";
 import WatchList from "./pages/WatchList";
 import AuthPage from "./pages/AuthPage";
 import ProtectedRoute from "./auth/ProtectedRoute";
-import ForgotPassword from "./pages/ForgetPassword";
+
 import { useEffect } from "react";
 import { useAuthStore } from "./store/authStore";
 
@@ -27,7 +27,7 @@ function App() {
           </Route>
         </Route>
         <Route path="/auth" element={<AuthPage />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
+
       </Routes>
     </Router>
   );

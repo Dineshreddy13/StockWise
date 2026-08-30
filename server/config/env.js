@@ -11,5 +11,6 @@ export const {
     EMAIL_USER,
     EMAIL_PASS,
     REDIS_URL,
-    CLIENT_URL
+    CLIENT_URL,
+    RESEND_API_KEY
 } = process.env;
