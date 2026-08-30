@@ -1,8 +1,8 @@
 import { useParams, useLocation } from "react-router-dom";
 import TradingViewWidget from "@/components/TradingViewWidget";
 import WatchlistButton from "@/components/WatchlistButton";
-import { useEffect, useState } from "react";
-import { getWatchlist } from "@/lib/actions/watchlist.actions";
+import { useEffect } from "react";
+import { useWatchlistStore } from "@/store/watchlistStore";
 import {
   SYMBOL_INFO_WIDGET_CONFIG,
   CANDLE_CHART_WIDGET_CONFIG,
@@ -14,21 +14,13 @@ import {
 
 const StockPage = () => {
   const { symbol } = useParams();
-    const location = useLocation();
-      const company = location.state?.company || symbol.toUpperCase();
-  const [isInWatchlist, setIsInWatchlist] = useState(false);
+  const location = useLocation();
+  const company = location.state?.company || symbol.toUpperCase();
 
-  useEffect(() => {
-    const checkWatchlist = async () => {
-      const list = await getWatchlist();
-      const exists = list.some((item) => item.symbol === symbol.toUpperCase());
-      setIsInWatchlist(exists);
-    };
-    checkWatchlist();
-  }, [symbol]);
+  const isInWatchlist = useWatchlistStore((state) => state.isInWatchlist(symbol));
 
-  const handleWatchlistChange = (_, added) => {
-    setIsInWatchlist(added);
+  const handleWatchlistChange = () => {
+    // Store automatically handles the update
   };
 
   const scriptUrl = "https://s3.tradingview.com/external-embedding/embed-widget-";

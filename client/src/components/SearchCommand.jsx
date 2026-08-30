@@ -7,23 +7,30 @@ import {
 } from "@/components/ui/command";
 import { Button } from "@/components/ui/button";
 import { Loader2, TrendingUp } from "lucide-react";
-import { searchStocks } from "@/lib/actions/finnhub.actions";
-import { useDebounce } from "@/hooks/useDebounce";
+import { useSearchStocks } from "@/hooks/useStockQueries";
 import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
 
 export default function SearchCommand({ renderAs = "button", label = "Add stock", initialStocks }) {
   const [open, setOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [stocks, setStocks] = useState(initialStocks);
+  const [debouncedTerm, setDebouncedTerm] = useState("");
 
   const isSearchMode = !!searchTerm.trim();
-  const displayStocks = isSearchMode ? stocks : stocks?.slice(0, 10);
+  
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedTerm(searchTerm.trim());
+    }, 300);
+    return () => clearTimeout(handler);
+  }, [searchTerm]);
 
-    useEffect(() => {
-    setStocks(initialStocks);
-  }, [initialStocks]);
+  const { data: searchResults = [], isLoading } = useSearchStocks(
+    isSearchMode && debouncedTerm ? debouncedTerm : null
+  );
+
+  const displayStocks = isSearchMode ? searchResults : initialStocks?.slice(0, 10);
+  const loading = isSearchMode && isLoading;
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -36,30 +43,9 @@ export default function SearchCommand({ renderAs = "button", label = "Add stock"
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const handleSearch = async () => {
-    if (!isSearchMode) return setStocks(initialStocks);
-
-    setLoading(true);
-    try {
-      const results = await searchStocks(searchTerm.trim());
-      setStocks(results);
-    } catch {
-      setStocks([]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const debouncedSearch = useDebounce(handleSearch, 300);
-
-  useEffect(() => {
-    debouncedSearch();
-  }, [searchTerm]);
-
   const handleSelectStock = () => {
     setOpen(false);
     setSearchTerm("");
-    setStocks(initialStocks);
   };
 
   return (
@@ -85,7 +71,7 @@ export default function SearchCommand({ renderAs = "button", label = "Add stock"
           {loading && <Loader2 className="search-loader" />}
         </div>
 
-        <CommandList className="search-list scrollbar-hide-default">
+        <CommandList className="search-list scrollbar-hide">
           {loading ? (
             <CommandEmpty className="search-list-empty">Loading stocks...</CommandEmpty>
           ) : displayStocks?.length === 0 ? (

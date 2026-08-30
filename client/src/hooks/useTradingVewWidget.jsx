@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 const useTradingViewWidget = (scritpUrl, config, height = 500) => {
     const containerRef = useRef(null);
+    const configStr = JSON.stringify(config);
+
     useEffect(
         () => {
             if (!containerRef.current) return;
@@ -9,7 +11,7 @@ const useTradingViewWidget = (scritpUrl, config, height = 500) => {
             const script = document.createElement("script");
             script.src = scritpUrl;
             script.async = true;
-            script.innerHTML = JSON.stringify(config);
+            script.innerHTML = configStr;
             containerRef.current.appendChild(script);
             containerRef.current.dataset.loaded = 'true';
             return () => {
@@ -19,7 +21,7 @@ const useTradingViewWidget = (scritpUrl, config, height = 500) => {
                 }
             }
         },
-        [scritpUrl, config, height]
+        [scritpUrl, configStr, height]
     );
     return containerRef;
 }

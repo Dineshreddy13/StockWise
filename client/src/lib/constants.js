@@ -4,27 +4,6 @@ export const NAV_ITEMS = [
     { to: "/watchlist", title: "Watchlist" }
 ]
 
-export const INVESTMENT_GOALS = [
-    { value: 'Growth', label: 'Growth' },
-    { value: 'Income', label: 'Income' },
-    { value: 'Balanced', label: 'Balanced' },
-    { value: 'Conservative', label: 'Conservative' },
-];
-
-export const RISK_TOLERANCE_OPTIONS = [
-    { value: 'Low', label: 'Low' },
-    { value: 'Medium', label: 'Medium' },
-    { value: 'High', label: 'High' },
-];
-
-export const PREFERRED_INDUSTRIES = [
-    { value: 'Technology', label: 'Technology' },
-    { value: 'Healthcare', label: 'Healthcare' },
-    { value: 'Finance', label: 'Finance' },
-    { value: 'Energy', label: 'Energy' },
-    { value: 'Consumer Goods', label: 'Consumer Goods' },
-];
-
 export const ALERT_TYPE_OPTIONS = [
     { value: 'upper', label: 'Upper' },
     { value: 'lower', label: 'Lower' },
@@ -37,61 +16,84 @@ export const CONDITION_OPTIONS = [
 
 // TradingView Charts
 export const MARKET_OVERVIEW_WIDGET_CONFIG = {
-    colorTheme: 'dark', // dark mode
-    dateRange: '12M', // last 12 months
-    locale: 'en', // language
-    largeChartUrl: '', // link to a large chart if needed
-    isTransparent: true, // makes background transparent
-    showFloatingTooltip: true, // show tooltip on hover
-    plotLineColorGrowing: '#0FEDBE', // line color when price goes up
-    plotLineColorFalling: '#0FEDBE', // line color when price falls
-    gridLineColor: 'rgba(240, 243, 250, 0)', // grid line color
-    scaleFontColor: '#DBDBDB', // font color for scale
-    belowLineFillColorGrowing: 'rgba(41, 98, 255, 0.12)', // fill under line when growing
-    belowLineFillColorFalling: 'rgba(41, 98, 255, 0.12)', // fill under line when falling
+    colorTheme: 'dark',
+    dateRange: '12M',
+    locale: 'en',
+    largeChartUrl: '',
+    isTransparent: true,
+    showFloatingTooltip: true,
+    plotLineColorGrowing: '#0FEDBE',
+    plotLineColorFalling: '#EF4444',
+    gridLineColor: 'rgba(240, 243, 250, 0)',
+    scaleFontColor: '#DBDBDB',
+    belowLineFillColorGrowing: 'rgba(41, 98, 255, 0.12)',
+    belowLineFillColorFalling: 'rgba(41, 98, 255, 0.12)',
     belowLineFillColorGrowingBottom: 'rgba(41, 98, 255, 0)',
     belowLineFillColorFallingBottom: 'rgba(41, 98, 255, 0)',
-    symbolActiveColor: 'rgba(15, 237, 190, 0.05)', // highlight color for active symbol
+    symbolActiveColor: 'rgba(15, 237, 190, 0.05)',
     tabs: [
-        {
-            title: 'Financial',
-            symbols: [
-                { s: 'NYSE:JPM', d: 'JPMorgan Chase' },
-                { s: 'NYSE:WFC', d: 'Wells Fargo Co New' },
-                { s: 'NYSE:BAC', d: 'Bank Amer Corp' },
-                { s: 'NYSE:HSBC', d: 'Hsbc Hldgs Plc' },
-                { s: 'NYSE:C', d: 'Citigroup Inc' },
-                { s: 'NYSE:MA', d: 'Mastercard Incorporated' },
-            ],
-        },
         {
             title: 'Technology',
             symbols: [
                 { s: 'NASDAQ:AAPL', d: 'Apple' },
-                { s: 'NASDAQ:GOOGL', d: 'Alphabet' },
                 { s: 'NASDAQ:MSFT', d: 'Microsoft' },
-                { s: 'NASDAQ:FB', d: 'Meta Platforms' },
-                { s: 'NYSE:ORCL', d: 'Oracle Corp' },
-                { s: 'NASDAQ:INTC', d: 'Intel Corp' },
+                { s: 'NASDAQ:NVDA', d: 'NVIDIA' },
+                { s: 'NASDAQ:AMD', d: 'AMD' },
+                { s: 'NASDAQ:ADBE', d: 'Adobe' },
+                { s: 'NYSE:CRM', d: 'Salesforce' },
             ],
         },
         {
-            title: 'Services',
+            title: 'Healthcare',
             symbols: [
-                { s: 'NASDAQ:AMZN', d: 'Amazon' },
-                { s: 'NYSE:BABA', d: 'Alibaba Group Hldg Ltd' },
-                { s: 'NYSE:T', d: 'At&t Inc' },
-                { s: 'NYSE:WMT', d: 'Walmart' },
+                { s: 'NYSE:JNJ', d: 'Johnson & Johnson' },
+                { s: 'NYSE:UNH', d: 'UnitedHealth Group' },
+                { s: 'NYSE:PFE', d: 'Pfizer' },
+                { s: 'NASDAQ:ABBV', d: 'AbbVie' },
+                { s: 'NYSE:MRK', d: 'Merck' },
+                { s: 'NYSE:TMO', d: 'Thermo Fisher' },
+            ],
+        },
+        {
+            title: 'Energy',
+            symbols: [
+                { s: 'NYSE:XOM', d: 'Exxon Mobil' },
+                { s: 'NYSE:CVX', d: 'Chevron' },
+                { s: 'NYSE:COP', d: 'ConocoPhillips' },
+                { s: 'NYSE:SLB', d: 'Schlumberger' },
+                { s: 'NYSE:EOG', d: 'EOG Resources' },
+                { s: 'NYSE:PSX', d: 'Phillips 66' },
+            ],
+        },
+        {
+            title: 'Financials',
+            symbols: [
+                { s: 'NYSE:JPM', d: 'JPMorgan Chase' },
+                { s: 'NYSE:GS', d: 'Goldman Sachs' },
+                { s: 'NYSE:MS', d: 'Morgan Stanley' },
+                { s: 'NYSE:BLK', d: 'BlackRock' },
                 { s: 'NYSE:V', d: 'Visa' },
+                { s: 'NYSE:AXP', d: 'American Express' },
+            ],
+        },
+        {
+            title: 'Industrials',
+            symbols: [
+                { s: 'NYSE:BA', d: 'Boeing' },
+                { s: 'NYSE:CAT', d: 'Caterpillar' },
+                { s: 'NYSE:GE', d: 'GE Aerospace' },
+                { s: 'NYSE:HON', d: 'Honeywell' },
+                { s: 'NYSE:UPS', d: 'UPS' },
+                { s: 'NYSE:RTX', d: 'Raytheon' },
             ],
         },
     ],
-    support_host: 'https://www.tradingview.com', // TradingView host
-    backgroundColor: '#141414', // background color
-    width: '100%', // full width
-    height: 600, // height in px
-    showSymbolLogo: true, // show logo next to symbols
-    showChart: true, // display mini chart
+    support_host: 'https://www.tradingview.com',
+    backgroundColor: '#141414',
+    width: '100%',
+    height: 600,
+    showSymbolLogo: true,
+    showChart: true,
 };
 
 export const HEATMAP_WIDGET_CONFIG = {
@@ -125,7 +127,7 @@ export const TOP_STORIES_WIDGET_CONFIG = {
 };
 
 export const MARKET_DATA_WIDGET_CONFIG = {
-    title: 'Stocks',
+    title: 'Market Overview',
     width: '100%',
     height: 600,
     locale: 'en',
@@ -135,35 +137,74 @@ export const MARKET_DATA_WIDGET_CONFIG = {
     backgroundColor: '#0F0F0F',
     symbolsGroups: [
         {
-            name: 'Financial',
-            symbols: [
-                { name: 'NYSE:JPM', displayName: 'JPMorgan Chase' },
-                { name: 'NYSE:WFC', displayName: 'Wells Fargo Co New' },
-                { name: 'NYSE:BAC', displayName: 'Bank Amer Corp' },
-                { name: 'NYSE:HSBC', displayName: 'Hsbc Hldgs Plc' },
-                { name: 'NYSE:C', displayName: 'Citigroup Inc' },
-                { name: 'NYSE:MA', displayName: 'Mastercard Incorporated' },
-            ],
-        },
-        {
             name: 'Technology',
             symbols: [
                 { name: 'NASDAQ:AAPL', displayName: 'Apple' },
-                { name: 'NASDAQ:GOOGL', displayName: 'Alphabet' },
                 { name: 'NASDAQ:MSFT', displayName: 'Microsoft' },
-                { name: 'NASDAQ:FB', displayName: 'Meta Platforms' },
-                { name: 'NYSE:ORCL', displayName: 'Oracle Corp' },
-                { name: 'NASDAQ:INTC', displayName: 'Intel Corp' },
+                { name: 'NASDAQ:NVDA', displayName: 'NVIDIA' },
+                { name: 'NASDAQ:GOOGL', displayName: 'Alphabet' },
+                { name: 'NASDAQ:META', displayName: 'Meta' },
+                { name: 'NASDAQ:AMD', displayName: 'AMD' },
             ],
         },
         {
-            name: 'Services',
+            name: 'Healthcare',
             symbols: [
-                { name: 'NASDAQ:AMZN', displayName: 'Amazon' },
-                { name: 'NYSE:BABA', displayName: 'Alibaba Group Hldg Ltd' },
-                { name: 'NYSE:T', displayName: 'At&t Inc' },
+                { name: 'NYSE:JNJ', displayName: 'Johnson & Johnson' },
+                { name: 'NYSE:UNH', displayName: 'UnitedHealth' },
+                { name: 'NYSE:PFE', displayName: 'Pfizer' },
+                { name: 'NASDAQ:ABBV', displayName: 'AbbVie' },
+                { name: 'NYSE:MRK', displayName: 'Merck' },
+            ],
+        },
+        {
+            name: 'Energy',
+            symbols: [
+                { name: 'NYSE:XOM', displayName: 'Exxon Mobil' },
+                { name: 'NYSE:CVX', displayName: 'Chevron' },
+                { name: 'NYSE:COP', displayName: 'ConocoPhillips' },
+                { name: 'NYSE:SLB', displayName: 'Schlumberger' },
+                { name: 'NYSE:EOG', displayName: 'EOG Resources' },
+            ],
+        },
+        {
+            name: 'Consumer Goods',
+            symbols: [
+                { name: 'NYSE:PG', displayName: 'Procter & Gamble' },
+                { name: 'NYSE:KO', displayName: 'Coca-Cola' },
+                { name: 'NYSE:PEP', displayName: 'PepsiCo' },
+                { name: 'NASDAQ:COST', displayName: 'Costco' },
                 { name: 'NYSE:WMT', displayName: 'Walmart' },
-                { name: 'NYSE:V', displayName: 'Visa' },
+            ],
+        },
+        {
+            name: 'Communication',
+            symbols: [
+                { name: 'NASDAQ:NFLX', displayName: 'Netflix' },
+                { name: 'NYSE:DIS', displayName: 'Disney' },
+                { name: 'NASDAQ:CMCSA', displayName: 'Comcast' },
+                { name: 'NYSE:T', displayName: 'AT&T' },
+                { name: 'NASDAQ:TMUS', displayName: 'T-Mobile' },
+            ],
+        },
+        {
+            name: 'Industrials',
+            symbols: [
+                { name: 'NYSE:BA', displayName: 'Boeing' },
+                { name: 'NYSE:CAT', displayName: 'Caterpillar' },
+                { name: 'NYSE:GE', displayName: 'GE Aerospace' },
+                { name: 'NYSE:HON', displayName: 'Honeywell' },
+                { name: 'NYSE:UPS', displayName: 'UPS' },
+            ],
+        },
+        {
+            name: 'Real Estate',
+            symbols: [
+                { name: 'NYSE:AMT', displayName: 'American Tower' },
+                { name: 'NYSE:PLD', displayName: 'Prologis' },
+                { name: 'NYSE:CCI', displayName: 'Crown Castle' },
+                { name: 'NYSE:SPG', displayName: 'Simon Property' },
+                { name: 'NYSE:WELL', displayName: 'Welltower' },
             ],
         },
     ],
@@ -260,6 +301,8 @@ export const COMPANY_FINANCIALS_WIDGET_CONFIG = (symbol) => ({
     displayMode: 'regular',
     largeChartUrl: '',
 });
+
+
 
 export const POPULAR_STOCK_SYMBOLS = [
     // Tech Giants (the big technology companies)

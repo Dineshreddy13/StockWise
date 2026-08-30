@@ -14,10 +14,6 @@ export const SignUp = async (req, res, next) => {
       username,
       email,
       password,
-      country,
-      investmentGoals,
-      riskTolerance,
-      preferredIndustry,
     } = req.body;
 
     const existingUser = await User.findOne({ email });
@@ -40,10 +36,6 @@ export const SignUp = async (req, res, next) => {
       username,
       email,
       password: hashedPassword,
-      country,
-      investmentGoals,
-      riskTolerance,
-      preferredIndustry,
     });
 
     const token = jwt.sign(
@@ -114,7 +106,6 @@ export const SignOut = async (req, res, next) => {
     next(error);
   }
 };
-
 
 export const ForgotPassword = async (req, res, next) => {
   try {

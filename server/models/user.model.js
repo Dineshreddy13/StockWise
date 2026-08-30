@@ -25,31 +25,7 @@ const userSchema = new mongoose.Schema(
       required: [true, "Password is required"],
       minLength: [6, "Password must be at least 6 characters long"],
     },
-
-    role: { type: String, enum: ["user", "admin"], default: "user" },
-
-    country: {
-      type: String,
-      required: [true, "Country is required"],
-      default: "US",
-    },
-
-    investmentGoals: {
-      type: String,
-      enum: ["Growth", "Income", "Balanced", "Conservative"],
-      default: "Growth",
-    },
-
-    riskTolerance: {
-      type: String,
-      enum: ["Low", "Medium", "High"],
-    },
-
-    preferredIndustry: {
-      type: String,
-      enum: ["Technology", "Finance", "Healthcare", "Energy", "Consumer Goods"],
-    },
-
+    
     otp: {
       type: String,
       default: null,

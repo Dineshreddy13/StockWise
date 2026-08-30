@@ -29,12 +29,4 @@ export const authorize = async (req, res, next) => {
   }
 };
 
-// ✅ Additional middleware for admin-only routes
-export const authorizeAdmin = (req, res, next) => {
-  if (!req.user || req.user.role !== "admin") {
-    return res.status(403).json({ message: "Access denied. Admins only." });
-  }
-  next();
-};
-
 export default authorize;

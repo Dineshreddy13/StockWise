@@ -1,9 +1,10 @@
 // components/ProtectedRoute.jsx
 import { Navigate, Outlet } from "react-router-dom";
-import useAuth from "@/hooks/useAuth";
+import { useAuthStore } from "@/store/authStore";
 
 const ProtectedRoute = () => {
-  const { user, loading } = useAuth();
+  const user = useAuthStore((state) => state.user);
+  const loading = useAuthStore((state) => state.loading);
 
   if (loading) {
     return <p>Loading...</p>;
@@ -11,10 +12,6 @@ const ProtectedRoute = () => {
 
   if (!user) {
     return <Navigate to="/auth" replace />;
-  }
-
-  if (user.role === "admin" && !window.location.pathname.startsWith("/admin")) {
-    return <Navigate to="/admin" replace />;
   }
 
   return <Outlet />;

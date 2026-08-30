@@ -1,5 +1,5 @@
 import TradingViewWidget from "@/components/TradingViewWidget";
-import { MARKET_DATA_WIDGET_CONFIG, MARKET_OVERVIEW_WIDGET_CONFIG, TOP_STORIES_WIDGET_CONFIG } from "@/lib/constants";
+import { MARKET_DATA_WIDGET_CONFIG, MARKET_OVERVIEW_WIDGET_CONFIG, TOP_STORIES_WIDGET_CONFIG, HEATMAP_WIDGET_CONFIG } from "@/lib/constants";
 
 const Home = () => {
     const scripUrl = "https://s3.tradingview.com/external-embedding/embed-widget-";
@@ -18,7 +18,7 @@ const Home = () => {
                     <TradingViewWidget
                         title="Stock Heatmap"
                         scritpUrl={`${scripUrl}stock-heatmap.js`}
-                        config={MARKET_OVERVIEW_WIDGET_CONFIG}
+                        config={HEATMAP_WIDGET_CONFIG}
                         className="custom-chart"
                     />
                 </div>

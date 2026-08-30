@@ -4,10 +4,10 @@ import { Button } from "@/components/ui/button";
 import FooterLink from "@/components/forms/FooterLink";
 import axiosInstance from "@/api/axiosInstance";
 import { useNavigate, Link } from "react-router-dom";
-import useAuth from "@/hooks/useAuth";
+import { useAuthStore } from "@/store/authStore";
 
 const SignIn = ({ onSwitch }) => {
-  const { setUser } = useAuth();
+  const setUser = useAuthStore((state) => state.setUser);
   const navigate = useNavigate();
 
   const {
@@ -31,11 +31,7 @@ const SignIn = ({ onSwitch }) => {
       setUser(user);
       localStorage.setItem("token", token);
 
-      if (user.role === "admin") {
-        navigate("/admin");
-      } else {
-        navigate("/");
-      }
+      navigate("/");
       
     } catch (error) {
       console.error("Signin error:", error);

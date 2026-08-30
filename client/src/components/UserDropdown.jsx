@@ -11,7 +11,7 @@ import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LogOut, UserRoundX } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import useAuth from "@/hooks/useAuth";
+import { useAuthStore } from "@/store/authStore";
 import NavItems from "./NavItems";
 import useSignOut from "@/hooks/useSignOut";
 import {
@@ -24,7 +24,8 @@ import {
 } from "@/components/ui/dialog";
 
 const UserDropdown = () => {
-  const { user, logout } = useAuth();
+  const user = useAuthStore((state) => state.user);
+  const logout = useAuthStore((state) => state.logout);
   const navigate = useNavigate();
   const { handleSignOut } = useSignOut();
 

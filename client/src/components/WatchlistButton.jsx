@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useDebounce } from "@/hooks/useDebounce";
-import { addToWatchlist, removeFromWatchlist } from "@/lib/actions/watchlist.actions";
+import { useWatchlistStore } from "@/store/watchlistStore";
 
 const WatchlistButton = ({
   symbol,
@@ -13,6 +13,8 @@ const WatchlistButton = ({
   onWatchlistChange,
 }) => {
   const [added, setAdded] = useState(!!isInWatchlist);
+  const removeStock = useWatchlistStore((state) => state.removeStock);
+  const addStock = useWatchlistStore((state) => state.addStock);
 
   useEffect(() => {
     setAdded(!!isInWatchlist);
@@ -25,8 +27,8 @@ const WatchlistButton = ({
 
   const toggleWatchlist = async () => {
     const result = added
-      ? await removeFromWatchlist(symbol)
-      : await addToWatchlist({ symbol, company });
+      ? await removeStock(symbol)
+      : await addStock({ symbol, company });
 
     if (result?.success) {
       toast.success(added ? "Removed from Watchlist" : "Added to Watchlist", {

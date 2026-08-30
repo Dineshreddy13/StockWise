@@ -2,28 +2,13 @@
 import { Link } from "react-router-dom";
 import NavItems from "./NavItems";
 import UserDropdown from "./UserDropdown";
-import { searchStocks } from "@/lib/actions/finnhub.actions";
-import { useState, useEffect } from "react";
+import { useSearchStocks } from "@/hooks/useStockQueries";
 
 const Header = ({ showNav = true }) => {
-  const [initialStocks, setInitialStocks] = useState([]);
-
-  useEffect(() => {
-    if (!showNav) return; // ✅ Skip loading stocks for admin
-    const loadInitialStocks = async () => {
-      try {
-        const stocks = await searchStocks(""); // e.g. popular stocks
-        setInitialStocks(stocks);
-      } catch (err) {
-        console.error("Failed to load initial stocks:", err);
-        setInitialStocks([]);
-      }
-    };
-    loadInitialStocks();
-  }, [showNav]);
+  const { data: initialStocks = [] } = useSearchStocks(showNav ? "" : null);
 
   return (
-    <header className="sticky top-0 z-100 bg-neutral-900 p-2 border-b border-neutral-800">
+    <header className="sticky top-0 z-40 bg-neutral-900 p-2 border-b border-neutral-800">
       <div className="max-w-[85vw] m-auto flex justify-between items-center">
         <Link
           to="/"

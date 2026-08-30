@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { Star } from "lucide-react";
+import { Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import {
   Table,
@@ -10,9 +10,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import SearchCommand from "@/components/SearchCommand";
-import WatchlistButton from "@/components/WatchlistButton";
-import { getWatchlist } from "@/lib/actions/watchlist.actions";
-import { getStockDetails, searchStocks, getNews } from "@/lib/actions/finnhub.actions";
+
+import { useWatchlistStore } from "@/store/watchlistStore";
+import { useMultipleStockDetails, useStockNews, useSearchStocks } from "@/hooks/useStockQueries";
 
 const WATCHLIST_TABLE_HEADER = [
   "Company",
@@ -25,62 +25,36 @@ const WATCHLIST_TABLE_HEADER = [
 ];
 
 export default function Watchlist() {
-  const [watchlist, setWatchlist] = useState([]);
-  const [stockDetails, setStockDetails] = useState([]);
-  const [news, setNews] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [initialStocks, setInitialStocks] = useState([]);
-  const hasFetched = useRef(false);
+  const watchlist = useWatchlistStore((state) => state.watchlist);
+  const isWatchlistLoading = useWatchlistStore((state) => state.loading);
+  const fetchWatchlist = useWatchlistStore((state) => state.fetchWatchlist);
+  const removeStock = useWatchlistStore((state) => state.removeStock);
 
   useEffect(() => {
-    if (hasFetched.current) return;
-    hasFetched.current = true;
+    fetchWatchlist();
+  }, [fetchWatchlist]);
 
-    const fetchData = async () => {
-      try {
-        setLoading(true);
+  const detailQueries = useMultipleStockDetails(watchlist);
+  const stockDetails = detailQueries
+    .filter((q) => q.isSuccess && q.data)
+    .map((q) => q.data);
+  const isDetailsLoading = detailQueries.some((q) => q.isLoading);
 
-        const list = await getWatchlist();
-        if (!Array.isArray(list) || list.length === 0) {
-          setWatchlist([]);
-          setLoading(false);
-          return;
-        }
+  const symbols = watchlist.map((item) => item.symbol).join(",");
+  const { data: news = [], isLoading: isNewsLoading } = useStockNews(symbols);
+  const { data: initialStocks = [] } = useSearchStocks("");
 
-        setWatchlist(list);
+  const loading = isWatchlistLoading || (watchlist.length > 0 && isDetailsLoading) || (watchlist.length > 0 && isNewsLoading);
 
-        const details = await Promise.allSettled(
-          list.map((item) => getStockDetails(item.symbol))
-        );
-
-        const validDetails = details
-          .filter((d) => d.status === "fulfilled")
-          .map((d) => d.value);
-
-        setStockDetails(validDetails);
-
-        const symbols = list.map((item) => item.symbol).join(",");
-        if (symbols) {
-          const newsData = await getNews(symbols);
-          setNews(newsData);
-        }
-
-        const stocks = await searchStocks("");
-        setInitialStocks(stocks);
-      } catch (err) {
-        console.error("Error loading watchlist:", err);
-        toast.error("Failed to load watchlist");
-      } finally {
-        setLoading(false);
+  const handleRemove = async (symbol) => {
+    try {
+      const res = await removeStock(symbol);
+      if (res?.success) {
+        toast.success("Removed from Watchlist");
       }
-    };
-
-    fetchData();
-  }, []);
-
-  const handleRemove = (symbol) => {
-    setWatchlist((prev) => prev.filter((s) => s.symbol !== symbol));
-    setStockDetails((prev) => prev.filter((s) => s.symbol !== symbol));
+    } catch (err) {
+      toast.error("Failed to remove stock");
+    }
   };
 
   const groupedNews = news.reduce((acc, article) => {
@@ -153,14 +127,13 @@ export default function Watchlist() {
                       <TableCell>{stock.marketCapFormatted || "—"}</TableCell>
                       <TableCell>{stock.peRatio || "—"}</TableCell>
                       <TableCell>
-                        <WatchlistButton
-                          symbol={stock.symbol}
-                          company={stock.company}
-                          isInWatchlist={true}
-                          onWatchlistChange={(_, added) => {
-                            if (!added) handleRemove(stock.symbol);
-                          }}
-                        />
+                        <button
+                          onClick={() => handleRemove(stock.symbol)}
+                          className="text-red-500 hover:text-red-400 transition-colors p-2 rounded-full hover:bg-neutral-800"
+                          title="Remove from Watchlist"
+                        >
+                          <Trash2 size={20} />
+                        </button>
                       </TableCell>
                     </TableRow>
                   ))}
