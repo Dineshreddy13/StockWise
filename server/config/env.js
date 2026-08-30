@@ -10,5 +10,6 @@ export const {
     FINNHUB_API_KEY,
     EMAIL_USER,
     EMAIL_PASS,
-    REDIS_URL
+    REDIS_URL,
+    CLIENT_URL
 } = process.env;
