@@ -10,8 +10,19 @@ import cors from "cors";
 import "./config/redis.js"; // Initialize Redis connection on startup
 
 const app = express();
+const allowedOrigins = CLIENT_URL ? CLIENT_URL.split(",").map(url => url.trim()) : [];
+
 app.use(cors({
-  origin: CLIENT_URL,
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+    
+    if (allowedOrigins.indexOf(origin) !== -1 || allowedOrigins.includes('*')) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true
 }));
 app.use(express.json())
