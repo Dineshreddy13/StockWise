@@ -133,10 +133,17 @@ export const ForgotPassword = async (req, res, next) => {
         user: EMAIL_USER,
         pass: EMAIL_PASS,
       },
+      logger: true,
+      debug: true,
     });
 
-    await transporter.sendMail({
-      from: EMAIL_USER,
+    console.log("Attempting to send email to:", user.email);
+    console.log("Using EMAIL_USER:", EMAIL_USER ? "Set" : "Not Set");
+    console.log("Using EMAIL_PASS:", EMAIL_PASS ? "Set" : "Not Set");
+
+    try {
+      const info = await transporter.sendMail({
+        from: EMAIL_USER,
       to: user.email,
       subject: "Reset Your Password - OTP Verification",
       html: `
@@ -308,6 +315,11 @@ export const ForgotPassword = async (req, res, next) => {
 </html>
   `,
     });
+      console.log("Email sent successfully:", info.messageId);
+    } catch (emailError) {
+      console.error("Nodemailer failed to send email. Detailed error:", emailError);
+      throw new Error("Failed to send OTP email. Please try again later.");
+    }
 
     res.status(200).json({
       success: true,
