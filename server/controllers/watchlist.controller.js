@@ -6,7 +6,7 @@ export const getWatchlist = async (req, res, next) => {
 
     const watchlist = await Watchlist.findOne({ user: userId });
     if (!watchlist) {
-      return res.status(200).json({ stocks: [] });
+      return res.status(200).json([]);
     }
 
     res.status(200).json(watchlist.stocks);
